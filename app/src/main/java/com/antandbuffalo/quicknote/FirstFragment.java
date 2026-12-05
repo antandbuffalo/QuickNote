@@ -15,13 +15,10 @@ import androidx.fragment.app.Fragment;
 import com.antandbuffalo.quicknote.databinding.FragmentFirstBinding;
 import com.antandbuffalo.quicknote.service.DataHolder;
 import com.antandbuffalo.quicknote.service.QuickNoteResponse;
+import com.antandbuffalo.quicknote.utilities.Ads;
 import com.antandbuffalo.quicknote.utilities.Constants;
 import com.antandbuffalo.quicknote.utilities.Debouncer;
 import com.antandbuffalo.quicknote.utilities.Util;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.initialization.InitializationStatus;
-import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
 
 import java.io.IOException;
 
@@ -49,7 +46,7 @@ public class FirstFragment extends Fragment {
 
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        loadAd();
+        Ads.bind(getViewLifecycleOwner(), binding.adView);
         isSyncEnabled = Storage.getBoolean(getContext(), Constants.STORAGE_KEY_AUTO_SYNC, false);
 
         binding.editTextTextMultiLine.setText(Storage.getString(getContext(), Constants.STORAGE_KEY_TEXT, ""));
@@ -91,17 +88,6 @@ public class FirstFragment extends Fragment {
 //                        .navigate(R.id.action_FirstFragment_to_SecondFragment);
 //            }
 //        });
-    }
-
-    public void loadAd() {
-        MobileAds.initialize(getContext(), new OnInitializationCompleteListener() {
-            @Override
-            public void onInitializationComplete(InitializationStatus initializationStatus) {
-            }
-        });
-
-        AdRequest adRequest = new AdRequest.Builder().build();
-        binding.adView.loadAd(adRequest);
     }
 
     public String getText() {

@@ -10,21 +10,20 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.antandbuffalo.quicknote.utilities.Ads;
 import com.antandbuffalo.quicknote.utilities.Constants;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
+import com.antandbuffalo.quicknote.utilities.Util;
 
 public class About extends AppCompatActivity {
-    AdView mAdView;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.about);
+        Util.applyWindowInsets(this);
 
         TextView version = (TextView) findViewById(R.id.version);
         version.setText("Version " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")");
-        loadAd();
+        Ads.bind(this, findViewById(R.id.adView));
         Button contactUs = (Button) findViewById(R.id.contactUs);
         contactUs.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -63,29 +62,4 @@ public class About extends AppCompatActivity {
 
     }
 
-    public void loadAd() {
-        mAdView = this.findViewById(R.id.adView);
-        AdRequest adRequest = new AdRequest.Builder().build();
-        mAdView.loadAd(adRequest);
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        mAdView.resume();
-    }
-
-    @Override
-    public void onPause() {
-        // Pause the AdView.
-        mAdView.pause();
-        super.onPause();
-    }
-
-    @Override
-    public void onDestroy() {
-        // Destroy the AdView.
-        mAdView.destroy();
-        super.onDestroy();
-    }
 }
