@@ -33,6 +33,12 @@
         android:title="@string/action_privacy_policy"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_ad_privacy_options"
+        android:orderInCategory="100"
+        android:title="@string/action_ad_privacy_options"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_about"
         android:orderInCategory="100"
         android:title="@string/action_about"

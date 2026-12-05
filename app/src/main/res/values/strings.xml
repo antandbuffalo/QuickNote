@@ -6,6 +6,8 @@
     <string name="action_change_theme">Change Theme</string>
     <string name="action_sync">Sync</string>
     <string name="action_privacy_policy">Privacy Policy</string>
+    <string name="action_ad_privacy_options">Ad privacy options</string>
+    <string name="ad_privacy_options_error">Couldn’t open ad privacy options. Try again.</string>
     <string name="action_about">About Us</string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">Quick Note</string>

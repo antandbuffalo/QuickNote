@@ -12,9 +12,9 @@ import android.widget.Toast;
 import com.antandbuffalo.quicknote.service.DataHolder;
 import com.antandbuffalo.quicknote.service.QuickNoteModel;
 import com.antandbuffalo.quicknote.service.QuickNoteResponse;
+import com.antandbuffalo.quicknote.utilities.Ads;
 import com.antandbuffalo.quicknote.utilities.Constants;
 import com.antandbuffalo.quicknote.utilities.Util;
-import com.google.android.gms.ads.AdView;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -26,6 +26,7 @@ public class AddCurrentDevice extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_current_device);
+        Util.applyWindowInsets(this);
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -41,8 +42,7 @@ public class AddCurrentDevice extends AppCompatActivity {
             }
         });
 
-        AdView adView = findViewById(R.id.adView4);
-        Util.loadAd(getApplicationContext(), adView);
+        Ads.bind(this, findViewById(R.id.adView4));
     }
 
     public void validatePasscode() {

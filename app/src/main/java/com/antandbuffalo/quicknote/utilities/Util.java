@@ -2,18 +2,20 @@ package com.antandbuffalo.quicknote.utilities;
 
 import android.content.ContentResolver;
 import android.content.Context;
+import android.os.Build;
 import android.provider.Settings;
+import android.view.View;
 
-import com.antandbuffalo.quicknote.R;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+
 import com.antandbuffalo.quicknote.Storage;
 import com.antandbuffalo.quicknote.service.DataHolder;
 import com.antandbuffalo.quicknote.service.QuickNoteModel;
 import com.antandbuffalo.quicknote.service.QuickNoteResponse;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.initialization.InitializationStatus;
-import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
 
 import java.util.UUID;
 
@@ -61,15 +63,20 @@ public class Util {
         });
     }
 
-    public static void loadAd(Context context, AdView adView) {
-        MobileAds.initialize(context, new OnInitializationCompleteListener() {
-            @Override
-            public void onInitializationComplete(InitializationStatus initializationStatus) {
-            }
-        });
+    public static void applyWindowInsets(AppCompatActivity activity) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            return;
+        }
 
-        AdRequest adRequest = new AdRequest.Builder().build();
-        adView.loadAd(adRequest);
+        WindowCompat.setDecorFitsSystemWindows(activity.getWindow(), false);
+        View content = activity.findViewById(android.R.id.content);
+        ViewCompat.setOnApplyWindowInsetsListener(content, (view, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
+        ViewCompat.requestApplyInsets(content);
     }
 
     public static boolean changeTheme(Context context) {

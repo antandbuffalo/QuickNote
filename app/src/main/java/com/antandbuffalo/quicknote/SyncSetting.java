@@ -11,21 +11,17 @@ import android.widget.CompoundButton;
 import android.widget.Switch;
 
 
+import com.antandbuffalo.quicknote.utilities.Ads;
 import com.antandbuffalo.quicknote.utilities.Constants;
 import com.antandbuffalo.quicknote.utilities.Util;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.initialization.InitializationStatus;
-import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
 
 
 public class SyncSetting extends AppCompatActivity {
-    AdView adView;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sync_setting);
+        Util.applyWindowInsets(this);
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -63,8 +59,7 @@ public class SyncSetting extends AppCompatActivity {
             }
         });
 
-        AdView adView = findViewById(R.id.adView2);
-        Util.loadAd(getApplicationContext(), adView);
+        Ads.bind(this, findViewById(R.id.adView2));
     }
 
     @Override
