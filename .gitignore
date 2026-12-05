@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+/keystore.properties
+/QuickNoteHelp.txt
+*.jks
+*.keystore
+/releases/
