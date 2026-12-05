@@ -1,6 +1,10 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
 }
+
+val releaseKeystore = rootProject.file("keystore.properties")
 
 android {
     namespace = "com.antandbuffalo.quicknote"
@@ -16,6 +20,24 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (releaseKeystore.isFile) {
+            val properties = Properties().apply {
+                releaseKeystore.inputStream().use(::load)
+            }
+            fun requiredProperty(name: String): String =
+                properties.getProperty(name)?.takeIf { it.isNotBlank() }
+                    ?: error("Missing $name in keystore.properties")
+
+            create("release") {
+                storeFile = file(requiredProperty("storeFile"))
+                storePassword = requiredProperty("storePassword")
+                keyAlias = requiredProperty("keyAlias")
+                keyPassword = requiredProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = true
@@ -23,6 +45,7 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
