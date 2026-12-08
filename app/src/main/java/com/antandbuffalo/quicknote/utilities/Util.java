@@ -68,8 +68,11 @@ public class Util {
             return;
         }
 
+        applyWindowInsets(activity, activity.findViewById(android.R.id.content));
+    }
+
+    public static void applyWindowInsets(AppCompatActivity activity, View content) {
         WindowCompat.setDecorFitsSystemWindows(activity.getWindow(), false);
-        View content = activity.findViewById(android.R.id.content);
         ViewCompat.setOnApplyWindowInsetsListener(content, (view, windowInsets) -> {
             Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
