@@ -1,19 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="green_bright">#46ff46</color>
+    <color name="colorSurface">#22201E</color>
+    <color name="colorToolbar">#2C2723</color>
+    <color name="colorOnSurface">#F3EDE7</color>
+    <color name="colorOnSurfaceVariant">#CBC0B7</color>
+    <color name="colorSurfaceVariant">#403933</color>
+    <color name="colorOutline">#9C8D83</color>
 
-    <!--    colorPrimary-->
-    <color name="colorPrimary">#282828</color>
-    <!--    colorPrimaryVariant-->
-    <color name="colorPrimaryVariant">#303030</color>
-    <!--    colorOnPrimary-->
-    <color name="colorOnPrimary">#46ff46</color>
-    <!--    colorSecondary-->
-    <color name="colorSecondary">#2E972E</color>
-    <!--    colorSecondaryVariant-->
-    <color name="colorSecondaryVariant">#FF1c2f2d</color>
-    <!--    colorOnSecondary-->
-    <color name="colorOnSecondary">#FF6c8e8a</color>
+    <color name="colorPrimary">#E4A883</color>
+    <color name="colorOnPrimary">#392013</color>
+    <color name="colorPrimaryContainer">#5E3724</color>
+    <color name="colorOnPrimaryContainer">#FFDCBF</color>
+    <color name="colorSecondary">#D7B9A7</color>
+    <color name="colorOnSecondary">#3D2C24</color>
+    <color name="colorSecondaryContainer">#4B3A31</color>
+    <color name="colorOnSecondaryContainer">#F5DDCE</color>
 </resources>

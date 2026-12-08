@@ -17,11 +17,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        app:layout_constraintTop_toTopOf="parent"
-        app:title="@string/pairing_get_code"
-        app:titleCentered="true"
-        app:titleTextColor="?attr/colorOnPrimary" />
+        app:title="@string/pairing_get_code" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <TextView
@@ -49,7 +45,7 @@
         android:letterSpacing="0.15"
         android:text="--------"
         android:textAlignment="center"
-        android:textColor="@color/colorOnPrimary"
+        android:textColor="?attr/colorOnSurface"
         android:textSize="32sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -66,7 +62,7 @@
         android:gravity="center"
         android:minHeight="48dp"
         android:text="@string/web_app_url"
-        android:textColor="@color/colorOnPrimary"
+        android:textColor="?attr/colorPrimary"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

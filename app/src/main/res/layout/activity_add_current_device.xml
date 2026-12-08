@@ -17,10 +17,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
-            app:title="@string/pairing_enter_code"
-            app:titleCentered="true"
-            app:titleTextColor="?attr/colorOnPrimary" />
+            app:title="@string/pairing_enter_code" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -48,6 +45,8 @@
         android:hint="@string/pairing_code"
         android:inputType="number"
         android:textAlignment="center"
+        android:textColor="?attr/colorOnSurface"
+        android:textColorHint="?attr/colorOnSurfaceVariant"
         android:textSize="32sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

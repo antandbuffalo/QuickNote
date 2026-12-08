@@ -39,7 +39,7 @@
         android:paddingTop="12dp"
         android:paddingEnd="20dp"
         android:paddingBottom="12dp"
-        android:textColor="@color/colorOnPrimary"
+        android:textColor="?attr/colorOnSurface"
         android:textColorHint="?attr/colorOnSurfaceVariant"
         android:textSize="17sp"
         app:layout_constraintBottom_toTopOf="@id/noteStatus"
