@@ -1,19 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="green_bright">#46ff46</color>
+    <color name="colorSurface">#FAF7F2</color>
+    <color name="colorToolbar">#F1E8DF</color>
+    <color name="colorOnSurface">#30251F</color>
+    <color name="colorOnSurfaceVariant">#64564E</color>
+    <color name="colorSurfaceVariant">#EAE0D6</color>
+    <color name="colorOutline">#82736A</color>
 
-    <!--    colorPrimary-->
-    <color name="colorPrimary">#C69A7D</color>
-    <!--    colorPrimaryVariant-->
-    <color name="colorPrimaryVariant">#C39170</color>
-    <!--    colorOnPrimary-->
-    <color name="colorOnPrimary">#FF000000</color>
-    <!--    colorSecondary-->
-    <color name="colorSecondary">#FF555555</color>
-    <!--    colorSecondaryVariant-->
-    <color name="colorSecondaryVariant">#FF1c2f2d</color>
-    <!--    colorOnSecondary-->
-    <color name="colorOnSecondary">#FF555555</color>
+    <color name="colorPrimary">#865033</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorPrimaryContainer">#F2D8C7</color>
+    <color name="colorOnPrimaryContainer">#422516</color>
+    <color name="colorSecondary">#6F584C</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorSecondaryContainer">#EEDFD4</color>
+    <color name="colorOnSecondaryContainer">#33271F</color>
+
+    <color name="colorLegacyNavigationBar">#22201E</color>
 </resources>
