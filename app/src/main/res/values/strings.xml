@@ -14,6 +14,17 @@
     <string name="clear_note_message">This will erase all text in the note.</string>
     <string name="action_change_theme">Change Theme</string>
     <string name="action_sync">Sync</string>
+    <string name="pairing_get_code">Get a pairing code</string>
+    <string name="pairing_enter_code">Enter a pairing code</string>
+    <string name="pairing_get_code_hint">Use this on the device that already has your note.</string>
+    <string name="pairing_enter_code_hint">Use this on the device you want to link.</string>
+    <string name="pairing_share_instructions">On the other device, choose Enter a pairing code in Quick Note or open the web address below.</string>
+    <string name="pairing_one_time_code">Each code works once. Reopen this screen to get a new code.</string>
+    <string name="pairing_entry_instructions">Get a pairing code from the device that already has your note, then enter it here.</string>
+    <string name="pairing_code">Pairing code</string>
+    <string name="pairing_link_device">Link this device</string>
+    <string name="pairing_device_linked">Device linked</string>
+    <string name="pairing_invalid_code">Couldn’t link this device. Check the pairing code and try again.</string>
     <string name="action_privacy_policy">Privacy Policy</string>
     <string name="action_ad_privacy_options">Ad privacy options</string>
     <string name="ad_privacy_options_error">Couldn’t open ad privacy options. Try again.</string>

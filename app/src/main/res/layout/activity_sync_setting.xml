@@ -49,11 +49,12 @@
     <Button
         android:id="@+id/addDevice"
         android:layout_width="0dp"
-        android:layout_height="50dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="24dp"
         android:layout_marginEnd="20dp"
-        android:text="Add New Device"
+        android:minHeight="48dp"
+        android:text="@string/pairing_get_code"
         android:textColor="@color/colorOnPrimary"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -61,20 +62,45 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView" />
 
+    <TextView
+        android:id="@+id/getCodeHint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/pairing_get_code_hint"
+        android:textAlignment="center"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="@id/addDevice"
+        app:layout_constraintStart_toStartOf="@id/addDevice"
+        app:layout_constraintTop_toBottomOf="@id/addDevice" />
+
     <Button
         android:id="@+id/addCurrentDevice"
         android:layout_width="0dp"
-        android:layout_height="50dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="16dp"
         android:layout_marginEnd="20dp"
-        android:text="Enter Passcode to add this device"
+        android:minHeight="48dp"
+        android:text="@string/pairing_enter_code"
         android:textColor="@color/colorOnPrimary"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/addDevice" />
+        app:layout_constraintTop_toBottomOf="@id/getCodeHint" />
+
+    <TextView
+        android:id="@+id/enterCodeHint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/pairing_enter_code_hint"
+        android:textAlignment="center"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="@id/addCurrentDevice"
+        app:layout_constraintStart_toStartOf="@id/addCurrentDevice"
+        app:layout_constraintTop_toBottomOf="@id/addCurrentDevice" />
 
     <com.google.android.gms.ads.AdView
         android:id="@+id/adView2"
@@ -87,7 +113,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/addCurrentDevice"
+        app:layout_constraintTop_toBottomOf="@id/enterCodeHint"
         app:layout_constraintVertical_bias="1"
         app:layout_constrainedHeight="true" />
 

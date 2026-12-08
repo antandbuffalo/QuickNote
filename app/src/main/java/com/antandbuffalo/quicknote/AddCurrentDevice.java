@@ -58,14 +58,14 @@ public class AddCurrentDevice extends AppCompatActivity {
             public void onResponse(Call<QuickNoteResponse> call, Response<QuickNoteResponse> response) {
                 QuickNoteResponse pairedNote = response.body();
                 if (!response.isSuccessful() || pairedNote == null || pairedNote.getId() == null) {
-                    Toast.makeText(AddCurrentDevice.this, "Error validating Passcode. Please try again", Toast.LENGTH_LONG).show();
+                    Toast.makeText(AddCurrentDevice.this, R.string.pairing_invalid_code, Toast.LENGTH_LONG).show();
                     return;
                 }
                 if (!NoteSync.getInstance(AddCurrentDevice.this).savePairedNote(pairedNote.getId(), pairedNote.getText())) {
                     Toast.makeText(AddCurrentDevice.this, R.string.note_save_failed, Toast.LENGTH_LONG).show();
                     return;
                 }
-                Toast.makeText(AddCurrentDevice.this, "Device added successfully", Toast.LENGTH_SHORT).show();
+                Toast.makeText(AddCurrentDevice.this, R.string.pairing_device_linked, Toast.LENGTH_SHORT).show();
                 finish();
             }
 
