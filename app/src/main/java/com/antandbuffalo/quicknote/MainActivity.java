@@ -60,7 +60,7 @@ public class MainActivity extends AppCompatActivity {
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        Util.applyWindowInsets(this, binding.getRoot());
+        Util.applyWindowInsets(this, binding.getRoot(), true);
         consentInformation = UserMessagingPlatform.getConsentInformation(this);
 
         setSupportActionBar(binding.toolbar);
