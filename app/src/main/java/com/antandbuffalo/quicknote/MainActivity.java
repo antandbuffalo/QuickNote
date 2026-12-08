@@ -15,6 +15,7 @@ import com.antandbuffalo.quicknote.service.QuickNoteResponse;
 import com.antandbuffalo.quicknote.utilities.Constants;
 import com.antandbuffalo.quicknote.utilities.Theme;
 import com.antandbuffalo.quicknote.utilities.Util;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.ump.ConsentInformation;
 import com.google.android.ump.ConsentRequestParameters;
@@ -153,8 +154,16 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.action_clear) {
             Fragment navHostFragment = getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_content_main);
             if (navHostFragment != null) {
-                FirstFragment fragment = (FirstFragment) navHostFragment.getChildFragmentManager().getFragments().get(0);
-                fragment.clearText();
+                Fragment currentFragment = navHostFragment.getChildFragmentManager().getPrimaryNavigationFragment();
+                if (currentFragment instanceof FirstFragment) {
+                    FirstFragment editor = (FirstFragment) currentFragment;
+                    new MaterialAlertDialogBuilder(this)
+                            .setTitle(R.string.clear_note_title)
+                            .setMessage(R.string.clear_note_message)
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .setPositiveButton(R.string.action_clear, (dialog, which) -> editor.clearText())
+                            .show();
+                }
             }
             return true;
         }
