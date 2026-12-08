@@ -51,14 +51,4 @@ public class Util {
         });
         ViewCompat.requestApplyInsets(content);
     }
-
-    public static boolean changeTheme(Context context) {
-        String theme = Storage.getTheme(context);
-        if (theme.equalsIgnoreCase(Theme.DARK.getValue())) {
-            Storage.setTheme(context, Theme.LIGHT.getValue());
-        } else {
-            Storage.setTheme(context, Theme.DARK.getValue());
-        }
-        return true;
-    }
 }
