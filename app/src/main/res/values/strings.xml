@@ -1,6 +1,11 @@
 <resources>
     <string name="app_name">Quick Note</string>
     <string name="editor_hint">Start typing…</string>
+    <string name="note_saved_locally">Saved on this device</string>
+    <string name="note_save_failed">Couldn’t save on this device</string>
+    <string name="note_syncing">Syncing…</string>
+    <string name="note_synced">Synced</string>
+    <string name="note_sync_failed">Sync failed · Saved on this device</string>
     <string name="action_refresh">Refresh</string>
     <string name="action_share">Share</string>
     <string name="action_clear">Clear</string>

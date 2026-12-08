@@ -10,10 +10,10 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import com.antandbuffalo.quicknote.service.DataHolder;
+import com.antandbuffalo.quicknote.service.NoteSync;
 import com.antandbuffalo.quicknote.service.QuickNoteModel;
 import com.antandbuffalo.quicknote.service.QuickNoteResponse;
 import com.antandbuffalo.quicknote.utilities.Ads;
-import com.antandbuffalo.quicknote.utilities.Constants;
 import com.antandbuffalo.quicknote.utilities.Util;
 
 import retrofit2.Call;
@@ -56,16 +56,17 @@ public class AddCurrentDevice extends AppCompatActivity {
         call.enqueue(new Callback<QuickNoteResponse>() {
             @Override
             public void onResponse(Call<QuickNoteResponse> call, Response<QuickNoteResponse> response) {
-                if (response.isSuccessful()) {
-                    Toast.makeText(AddCurrentDevice.this, "Device added successfully", Toast.LENGTH_SHORT).show();
-                    System.out.println("success api call");
-                    Storage.putString(getApplicationContext(), Constants.STORAGE_KEY_UNIQUE_ID, response.body().getId());
-                    Storage.putString(getApplicationContext(), Constants.STORAGE_KEY_TEXT, response.body().getText());
-                    finish();
-                } else {
-                    // Handle the error.
+                QuickNoteResponse pairedNote = response.body();
+                if (!response.isSuccessful() || pairedNote == null || pairedNote.getId() == null) {
                     Toast.makeText(AddCurrentDevice.this, "Error validating Passcode. Please try again", Toast.LENGTH_LONG).show();
+                    return;
                 }
+                if (!NoteSync.getInstance(AddCurrentDevice.this).savePairedNote(pairedNote.getId(), pairedNote.getText())) {
+                    Toast.makeText(AddCurrentDevice.this, R.string.note_save_failed, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                Toast.makeText(AddCurrentDevice.this, "Device added successfully", Toast.LENGTH_SHORT).show();
+                finish();
             }
 
             @Override

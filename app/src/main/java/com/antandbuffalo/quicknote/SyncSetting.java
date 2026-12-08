@@ -11,6 +11,7 @@ import android.widget.CompoundButton;
 import android.widget.Switch;
 
 
+import com.antandbuffalo.quicknote.service.NoteSync;
 import com.antandbuffalo.quicknote.utilities.Ads;
 import com.antandbuffalo.quicknote.utilities.Constants;
 import com.antandbuffalo.quicknote.utilities.Util;
@@ -34,10 +35,7 @@ public class SyncSetting extends AppCompatActivity {
         autoSyncSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-                Storage.putBoolean(getApplicationContext(), Constants.STORAGE_KEY_AUTO_SYNC, b);
-                if (b) {
-                    Util.sendData(getContentResolver(), getApplicationContext());
-                }
+                NoteSync.getInstance(SyncSetting.this).setAutoSyncEnabled(b);
             }
         });
 
