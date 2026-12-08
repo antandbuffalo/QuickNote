@@ -1,5 +1,6 @@
 package com.antandbuffalo.quicknote;
 
+import android.content.Context;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.text.Editable;
@@ -71,7 +72,7 @@ public class FirstFragment extends Fragment {
         noteSync = NoteSync.getInstance(requireContext());
         noteSync.getStatus().observe(getViewLifecycleOwner(), message -> {
             boolean showStatus = message != NoteSync.NO_STATUS;
-            binding.noteStatus.setVisibility(showStatus ? View.VISIBLE : View.GONE);
+            binding.noteStatus.setVisibility(showStatus ? View.VISIBLE : View.INVISIBLE);
             if (showStatus) {
                 binding.noteStatus.setText(message);
             }
@@ -114,11 +115,14 @@ public class FirstFragment extends Fragment {
     }
 
     public class FetchData extends AsyncTask<Void, Void, QuickNoteResponse> {
+        private final Context appContext = requireContext().getApplicationContext();
+
         @Override
         protected QuickNoteResponse doInBackground(Void... voids) {
-            DataHolder dataHolder = DataHolder.getDataHolder(getActivity().getApplicationContext());
+            DataHolder dataHolder = DataHolder.getDataHolder(appContext);
             try {
-                Response<QuickNoteResponse> response = dataHolder.apiService.getNote(Util.getUniqueId(getActivity().getContentResolver(), getActivity().getApplicationContext())).execute();
+                String noteId = Util.getUniqueId(appContext.getContentResolver(), appContext);
+                Response<QuickNoteResponse> response = dataHolder.apiService.getNote(noteId).execute();
                 if (response.isSuccessful()) {
                     return response.body();
                 }
@@ -130,11 +134,19 @@ public class FirstFragment extends Fragment {
 
         @Override
         protected void onPostExecute(QuickNoteResponse data) {
-            if (data != null && data.getText() != null && !data.getText().trim().equalsIgnoreCase("")) {
-                binding.editTextTextMultiLine.setText(data.getText());
-            } else {
-                Toast.makeText(getActivity().getApplicationContext(), "Error getting the data", Toast.LENGTH_SHORT).show();
+            if (binding == null || !isAdded()) {
+                return;
             }
+            if (data == null) {
+                Toast.makeText(appContext, R.string.cloud_fetch_failed, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            String cloudText = data.getText();
+            if (cloudText == null || cloudText.trim().isEmpty()) {
+                Toast.makeText(appContext, R.string.cloud_note_empty, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            binding.editTextTextMultiLine.setText(cloudText);
         }
     }
 }

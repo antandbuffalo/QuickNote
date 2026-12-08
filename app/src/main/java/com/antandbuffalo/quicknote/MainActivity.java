@@ -57,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        applyTheme();
         super.onCreate(savedInstanceState);
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
@@ -129,11 +130,20 @@ public class MainActivity extends AppCompatActivity {
         // as you specify a parent activity in AndroidManifest.xml.
         int id = item.getItemId();
 
-        //noinspection SimplifiableIfStatement
-        if(id == R.id.action_refresh) {
+        if (id == R.id.action_refresh) {
             Fragment navHostFragment = getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_content_main);
-            FirstFragment fragment = (FirstFragment) navHostFragment.getChildFragmentManager().getFragments().get(0);
-            fragment.refresh();
+            if (navHostFragment != null) {
+                Fragment currentFragment = navHostFragment.getChildFragmentManager().getPrimaryNavigationFragment();
+                if (currentFragment instanceof FirstFragment) {
+                    FirstFragment editor = (FirstFragment) currentFragment;
+                    new MaterialAlertDialogBuilder(this)
+                            .setTitle(R.string.replace_with_cloud_title)
+                            .setMessage(R.string.replace_with_cloud_message)
+                            .setNegativeButton(R.string.action_cancel, null)
+                            .setPositiveButton(R.string.action_replace, (dialog, which) -> editor.refresh())
+                            .show();
+                }
+            }
             return true;
         }
         if (id == R.id.action_share) {
@@ -192,9 +202,24 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
             return true;
         }
-        if(id == R.id.action_change_theme) {
-            Util.changeTheme(getApplicationContext());
-            applyTheme();
+        if (id == R.id.action_change_theme) {
+            Theme[] themes = {Theme.DEFAULT, Theme.LIGHT, Theme.DARK};
+            String currentTheme = Storage.getTheme(this);
+            int selectedTheme = 0;
+            for (int i = 0; i < themes.length; i++) {
+                if (themes[i].getValue().equalsIgnoreCase(currentTheme)) {
+                    selectedTheme = i;
+                    break;
+                }
+            }
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.action_change_theme)
+                    .setSingleChoiceItems(R.array.theme_options, selectedTheme, (dialog, which) -> {
+                        Storage.setTheme(this, themes[which].getValue());
+                        applyTheme();
+                        dialog.dismiss();
+                    })
+                    .show();
             return true;
         }
 

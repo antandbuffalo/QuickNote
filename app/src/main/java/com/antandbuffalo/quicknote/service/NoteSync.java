@@ -53,7 +53,7 @@ public final class NoteSync {
             scheduleUpload(EDIT_SYNC_DELAY_MS);
         } else {
             invalidatePendingUpload();
-            setStatus(saved ? R.string.note_saved_locally : R.string.note_save_failed);
+            setStatus(saved ? NO_STATUS : R.string.note_save_failed);
         }
     }
 

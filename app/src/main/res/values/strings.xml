@@ -7,12 +7,23 @@
     <string name="note_synced">Synced</string>
     <string name="note_sync_failed">Sync failed · Saved on this device</string>
     <string name="action_refresh">Fetch note from cloud</string>
+    <string name="replace_with_cloud_title">Replace with cloud copy?</string>
+    <string name="replace_with_cloud_message">This will replace the text on this device with the note saved in the cloud.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_replace">Replace</string>
+    <string name="cloud_fetch_failed">Couldn\'t reach the cloud. Check your connection and try again.</string>
+    <string name="cloud_note_empty">Nothing saved in the cloud yet</string>
     <string name="action_share">Share</string>
     <string name="action_clear">Clear</string>
     <string name="action_clear_note">Clear note</string>
     <string name="clear_note_title">Clear note?</string>
     <string name="clear_note_message">This will erase all text in the note.</string>
-    <string name="action_change_theme">Change Theme</string>
+    <string name="action_change_theme">Theme</string>
+    <string-array name="theme_options">
+        <item>System default</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
     <string name="action_sync">Sync</string>
     <string name="pairing_get_code">Get a pairing code</string>
     <string name="pairing_enter_code">Enter a pairing code</string>
