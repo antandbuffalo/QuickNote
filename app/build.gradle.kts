@@ -14,8 +14,8 @@ android {
         applicationId = "com.antandbuffalo.quicknote"
         minSdk = 24
         targetSdk = 36
-        versionCode = 15
-        versionName = "1.1.8"
+        versionCode = 16
+        versionName = "1.1.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
