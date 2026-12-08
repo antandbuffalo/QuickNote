@@ -109,6 +109,13 @@ public class FlingEditText extends AppCompatEditText {
     }
 
     @Override
+    protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
+        super.onSizeChanged(width, height, oldWidth, oldHeight);
+        // Let the native editor keep the caret visible when the keyboard resizes the view.
+        scroller.forceFinished(true);
+    }
+
+    @Override
     protected void onDetachedFromWindow() {
         scroller.forceFinished(true);
         stopTracking();
