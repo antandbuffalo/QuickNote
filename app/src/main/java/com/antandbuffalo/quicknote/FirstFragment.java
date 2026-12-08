@@ -16,10 +16,10 @@ import androidx.fragment.app.Fragment;
 
 import com.antandbuffalo.quicknote.databinding.FragmentFirstBinding;
 import com.antandbuffalo.quicknote.service.DataHolder;
+import com.antandbuffalo.quicknote.service.NoteSync;
 import com.antandbuffalo.quicknote.service.QuickNoteResponse;
 import com.antandbuffalo.quicknote.utilities.Ads;
 import com.antandbuffalo.quicknote.utilities.Constants;
-import com.antandbuffalo.quicknote.utilities.Debouncer;
 import com.antandbuffalo.quicknote.utilities.Util;
 
 import java.io.IOException;
@@ -29,9 +29,21 @@ import retrofit2.Response;
 public class FirstFragment extends Fragment {
 
     private FragmentFirstBinding binding;
-    private Debouncer debouncer = new Debouncer();
-    private Boolean isSyncEnabled = false;
-    private FetchData fetchData;
+    private NoteSync noteSync;
+    private final TextWatcher noteWatcher = new TextWatcher() {
+        @Override
+        public void beforeTextChanged(CharSequence text, int start, int count, int after) {
+        }
+
+        @Override
+        public void onTextChanged(CharSequence text, int start, int before, int count) {
+        }
+
+        @Override
+        public void afterTextChanged(Editable editable) {
+            noteSync.saveEdit(editable.toString());
+        }
+    };
 
     @Override
     public View onCreateView(
@@ -56,47 +68,22 @@ public class FirstFragment extends Fragment {
             return insets;
         });
         ViewCompat.requestApplyInsets(view);
-        isSyncEnabled = Storage.getBoolean(getContext(), Constants.STORAGE_KEY_AUTO_SYNC, false);
-
-        binding.editTextTextMultiLine.setText(Storage.getString(getContext(), Constants.STORAGE_KEY_TEXT, ""));
-
-//        new FetchData().execute();
-        TextWatcher textWatcher = new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                // This method is called before text is changed
+        noteSync = NoteSync.getInstance(requireContext());
+        noteSync.getStatus().observe(getViewLifecycleOwner(), message -> {
+            boolean showStatus = message != NoteSync.NO_STATUS;
+            binding.noteStatus.setVisibility(showStatus ? View.VISIBLE : View.GONE);
+            if (showStatus) {
+                binding.noteStatus.setText(message);
             }
+        });
+        binding.editTextTextMultiLine.setText(
+                Storage.getString(requireContext(), Constants.STORAGE_KEY_TEXT, ""));
+    }
 
-            @Override
-            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                // This method is called when text is being changed
-            }
-
-            @Override
-            public void afterTextChanged(Editable editable) {
-                // This method is called after text has been changed
-                String newText = editable.toString();
-                Storage.putString(getContext(), Constants.STORAGE_KEY_TEXT, newText);
-                if (isSyncEnabled) {
-                    debouncer.debounce("sendData", new Runnable() {
-                        @Override
-                        public void run() {
-                            Util.sendData(getActivity().getContentResolver(), getContext());
-                        }
-                    }, 2000);
-                }
-            }
-        };
-
-        binding.editTextTextMultiLine.addTextChangedListener(textWatcher);
-
-//        binding.buttonFirst.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View view) {
-//                NavHostFragment.findNavController(FirstFragment.this)
-//                        .navigate(R.id.action_FirstFragment_to_SecondFragment);
-//            }
-//        });
+    @Override
+    public void onViewStateRestored(Bundle savedInstanceState) {
+        super.onViewStateRestored(savedInstanceState);
+        binding.editTextTextMultiLine.addTextChangedListener(noteWatcher);
     }
 
     public String getText() {
@@ -105,11 +92,11 @@ public class FirstFragment extends Fragment {
 
     public void clearText() {
         binding.editTextTextMultiLine.setText("");
-        Storage.putString(getContext(), Constants.STORAGE_KEY_TEXT, "");
     }
 
     @Override
     public void onDestroyView() {
+        binding.editTextTextMultiLine.removeTextChangedListener(noteWatcher);
         super.onDestroyView();
         binding = null;
     }
@@ -117,7 +104,13 @@ public class FirstFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        isSyncEnabled = Storage.getBoolean(getContext(), Constants.STORAGE_KEY_AUTO_SYNC, false);
+        // Pairing can replace the locally saved note while the editor is in the background.
+        String savedText = Storage.getString(requireContext(), Constants.STORAGE_KEY_TEXT, "");
+        if (noteSync.getStatus().getValue() != R.string.note_save_failed && !getText().equals(savedText)) {
+            binding.editTextTextMultiLine.removeTextChangedListener(noteWatcher);
+            binding.editTextTextMultiLine.setText(savedText);
+            binding.editTextTextMultiLine.addTextChangedListener(noteWatcher);
+        }
     }
 
     public class FetchData extends AsyncTask<Void, Void, QuickNoteResponse> {
