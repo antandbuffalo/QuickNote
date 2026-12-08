@@ -10,6 +10,8 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
 import com.antandbuffalo.quicknote.databinding.FragmentFirstBinding;
@@ -47,6 +49,13 @@ public class FirstFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         Ads.bind(getViewLifecycleOwner(), binding.adView);
+        View adContainer = binding.adContainer;
+        ViewCompat.setOnApplyWindowInsetsListener(view, (editorView, insets) -> {
+            boolean keyboardVisible = insets.isVisible(WindowInsetsCompat.Type.ime());
+            adContainer.setVisibility(keyboardVisible ? View.GONE : View.VISIBLE);
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(view);
         isSyncEnabled = Storage.getBoolean(getContext(), Constants.STORAGE_KEY_AUTO_SYNC, false);
 
         binding.editTextTextMultiLine.setText(Storage.getString(getContext(), Constants.STORAGE_KEY_TEXT, ""));

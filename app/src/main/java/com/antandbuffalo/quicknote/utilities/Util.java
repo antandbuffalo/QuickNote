@@ -68,16 +68,17 @@ public class Util {
             return;
         }
 
-        applyWindowInsets(activity, activity.findViewById(android.R.id.content));
+        applyWindowInsets(activity, activity.findViewById(android.R.id.content), false);
     }
 
-    public static void applyWindowInsets(AppCompatActivity activity, View content) {
+    public static void applyWindowInsets(AppCompatActivity activity, View content,
+            boolean dispatchToChildren) {
         WindowCompat.setDecorFitsSystemWindows(activity.getWindow(), false);
         ViewCompat.setOnApplyWindowInsetsListener(content, (view, windowInsets) -> {
             Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
             view.setPadding(insets.left, insets.top, insets.right, insets.bottom);
-            return WindowInsetsCompat.CONSUMED;
+            return dispatchToChildren ? windowInsets : WindowInsetsCompat.CONSUMED;
         });
         ViewCompat.requestApplyInsets(content);
     }
